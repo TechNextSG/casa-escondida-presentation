@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Casa Escondida Anilao — Digital Marketing Presentation</title>
+<style>
+  :root {
+    --navy:   #0d1e2e;
+    --navy2:  #1a3050;
+    --teal:   #4dc8e8;
+    --teal-d: #2fa8c8;
+    --gold:   #e8c56a;
+    --bg:     #f4f7fa;
+    --card:   #ffffff;
+    --text:   #1a2b3c;
+    --text2:  #4a6070;
+    --border: #dde5ee;
+    --green:  #22c55e;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    background: var(--navy); color: var(--text);
+    overflow: hidden; font-size: 16px;
+  }
+
+  /* ── SLIDE ENGINE ── */
+  .slide {
+    position: absolute; inset: 0;
+    display: none; flex-direction: column;
+    background: var(--bg);
+    padding: 4.5rem 6rem 5.5rem;
+    overflow-y: auto;
+  }
+  .slide.active { display: flex; }
+  .slide.dark {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy2) 60%, #0e2840 100%);
+    color: #fff;
+  }
+  .slide.dark::before {
+    content: ''; position: absolute; top: -120px; right: -120px;
+    width: 480px; height: 480px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(77,200,232,.18) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .eyebrow {
+    font-size: .7rem; letter-spacing: .24em; text-transform: uppercase;
+    color: var(--teal-d); font-weight: 700; margin-bottom: 1rem;
+  }
+  .dark .eyebrow { color: var(--teal); }
+  h1 { font-size: 2.9rem; font-weight: 700; line-height: 1.15; margin-bottom: 1rem; }
+  h1 span { color: var(--teal); }
+  h2 { font-size: 2rem; font-weight: 700; color: var(--navy); margin-bottom: .5rem; }
+  h2 span { color: var(--teal-d); }
+  .dark h2 { color: #fff; }
+  .lede { font-size: 1.05rem; color: var(--text2); max-width: 720px; margin-bottom: 2rem; }
+  .dark .lede { color: rgba(255,255,255,.65); }
+
+  /* ── CARDS ── */
+  .grid { display: grid; gap: 1.2rem; }
+  .g2 { grid-template-columns: 1fr 1fr; }
+  .g3 { grid-template-columns: repeat(3, 1fr); }
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+    padding: 1.5rem 1.7rem; position: relative; overflow: hidden;
+  }
+  .card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--teal); }
+  .card.gold::before { background: var(--gold); }
+  .card.green::before { background: var(--green); }
+  .card-icon { font-size: 1.6rem; margin-bottom: .6rem; }
+  .card-title { font-size: 1rem; font-weight: 700; color: var(--navy); margin-bottom: .45rem; }
+  .card-text { font-size: .86rem; color: var(--text2); line-height: 1.65; }
+  .card ul { list-style: none; margin-top: .3rem; }
+  .card ul li { font-size: .86rem; color: var(--text2); line-height: 1.7; padding-left: 1.2rem; position: relative; }
+  .card ul li::before { content: '✓'; position: absolute; left: 0; color: var(--teal-d); font-weight: 700; }
+
+  /* ── STATS ── */
+  .stat-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2rem; }
+  .stat-card {
+    background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.14);
+    border-radius: 12px; padding: 1.5rem 1.6rem; text-align: center;
+  }
+  .light .stat-card, .slide:not(.dark) .stat-card { background: var(--card); border-color: var(--border); }
+  .stat-val { font-size: 2.3rem; font-weight: 700; color: var(--teal); line-height: 1.1; }
+  .slide:not(.dark) .stat-val { color: var(--navy); }
+  .stat-lbl { font-size: .72rem; text-transform: uppercase; letter-spacing: .12em; color: rgba(255,255,255,.55); margin-top: .5rem; }
+  .slide:not(.dark) .stat-lbl { color: var(--text2); }
+  .stat-note { font-size: .78rem; color: var(--gold); margin-top: .35rem; font-weight: 600; }
+
+  /* ── TABLE ── */
+  table { width: 100%; border-collapse: collapse; font-size: .88rem; background: var(--card); border-radius: 12px; overflow: hidden; }
+  .table-card { border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+  thead th {
+    background: #f8fafc; padding: .75rem 1.3rem; text-align: left;
+    font-size: .68rem; letter-spacing: .1em; text-transform: uppercase;
+    color: var(--text2); border-bottom: 1px solid var(--border); font-weight: 600;
+  }
+  tbody td { padding: .75rem 1.3rem; border-bottom: 1px solid #f0f4f8; }
+  tbody tr:last-child td { border-bottom: none; }
+  .td-right { text-align: right; }
+  .up { color: #15803d; font-weight: 700; }
+
+  .pill {
+    display: inline-block; padding: .2rem .7rem; border-radius: 20px;
+    font-size: .72rem; font-weight: 700; background: #dcfce7; color: #15803d;
+  }
+  .pill.teal { background: rgba(77,200,232,.15); color: var(--teal-d); }
+  .pill.gold { background: #fdf3d7; color: #9a7420; }
+
+  .note {
+    background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 10px;
+    padding: .9rem 1.3rem; font-size: .82rem; color: #1e40af; line-height: 1.6; margin-top: 1.4rem;
+  }
+
+  /* ── FLOW ── */
+  .flow { display: flex; align-items: stretch; gap: 0; margin: 1.5rem 0; }
+  .flow-step {
+    flex: 1; background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 1.3rem 1.4rem; text-align: center; position: relative;
+  }
+  .flow-arrow { display: flex; align-items: center; padding: 0 .7rem; color: var(--teal-d); font-size: 1.4rem; font-weight: 700; }
+  .flow-num {
+    width: 30px; height: 30px; border-radius: 50%; background: var(--teal);
+    color: var(--navy); font-weight: 700; font-size: .85rem;
+    display: flex; align-items: center; justify-content: center; margin: 0 auto .6rem;
+  }
+  .flow-title { font-size: .9rem; font-weight: 700; color: var(--navy); margin-bottom: .3rem; }
+  .flow-text { font-size: .78rem; color: var(--text2); line-height: 1.55; }
+
+  /* ── COVER META ── */
+  .cover-meta { display: flex; gap: 3rem; margin-top: 3rem; flex-wrap: wrap; }
+  .cm { display: flex; flex-direction: column; gap: .2rem; }
+  .cm-l { font-size: .62rem; letter-spacing: .18em; text-transform: uppercase; color: rgba(255,255,255,.4); }
+  .cm-v { font-size: .95rem; color: rgba(255,255,255,.9); font-weight: 500; }
+  .cover-pillars { display: flex; gap: 1rem; margin-top: 2.5rem; }
+  .cp {
+    background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.15);
+    border-radius: 30px; padding: .55rem 1.4rem; font-size: .85rem; font-weight: 600; color: #fff;
+  }
+  .cp b { color: var(--teal); margin-right: .4rem; }
+
+  /* ── NAV UI ── */
+  .deck-nav {
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 10;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: .7rem 1.6rem; background: var(--navy);
+    border-top: 1px solid rgba(255,255,255,.08);
+  }
+  .deck-brand { font-size: .66rem; letter-spacing: .18em; text-transform: uppercase; color: rgba(255,255,255,.45); }
+  .deck-brand b { color: var(--teal); }
+  .dots { display: flex; gap: .5rem; }
+  .dot {
+    width: 9px; height: 9px; border-radius: 50%; cursor: pointer;
+    background: rgba(255,255,255,.25); border: none; padding: 0;
+  }
+  .dot.active { background: var(--teal); }
+  .deck-btns { display: flex; gap: .5rem; align-items: center; }
+  .deck-count { font-size: .72rem; color: rgba(255,255,255,.5); margin-right: .6rem; }
+  .nav-btn {
+    background: rgba(255,255,255,.1); color: #fff; border: 1px solid rgba(255,255,255,.15);
+    border-radius: 8px; padding: .35rem .9rem; font-size: .85rem; cursor: pointer;
+  }
+  .nav-btn:hover { background: var(--teal); color: var(--navy); }
+
+  .foot-hint { position: fixed; bottom: 4rem; right: 1.6rem; font-size: .7rem; color: var(--text2); opacity: .6; z-index: 5; }
+
+  @media (max-width: 960px) {
+    .slide { padding: 2.5rem 1.6rem 5.5rem; }
+    h1 { font-size: 2rem; } h2 { font-size: 1.5rem; }
+    .g2, .g3, .stat-row { grid-template-columns: 1fr; }
+    .flow { flex-direction: column; }
+    .flow-arrow { transform: rotate(90deg); justify-content: center; padding: .3rem 0; }
+  }
+  @media print {
+    body { overflow: visible; }
+    .slide { display: flex !important; position: relative; page-break-after: always; min-height: 100vh; }
+    .deck-nav, .foot-hint { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- SLIDE 1 · COVER -->
+<section class="slide dark active">
+  <div style="margin:auto 0">
+    <div class="eyebrow">TechNext SG · Client Presentation · August 2026</div>
+    <h1>Casa Escondida Anilao<br /><span>Digital Marketing Partnership</span></h1>
+    <div class="lede" style="color:rgba(255,255,255,.65)">A simple overview of the three services that grow your bookings — what each one does, what it has delivered so far, and what comes next.</div>
+    <div class="cover-pillars">
+      <div class="cp"><b>01</b> Website Management</div>
+      <div class="cp"><b>02</b> Analytics &amp; Reporting</div>
+      <div class="cp"><b>03</b> Google Ads</div>
+    </div>
+    <div class="cover-meta">
+      <div class="cm"><span class="cm-l">Client</span><span class="cm-v">Casa Escondida Anilao Resort &amp; Dive Center</span></div>
+      <div class="cm"><span class="cm-l">Prepared By</span><span class="cm-v">Marketing Team - TechNext</span></div>
+      <div class="cm"><span class="cm-l">Website</span><span class="cm-v">casaescondida-anilao.com</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 2 · WHERE WE ARE TODAY -->
+<section class="slide dark">
+  <div style="margin:auto 0">
+    <div class="eyebrow">The Story So Far</div>
+    <h2>Four months in — the website is <span style="color:var(--teal)">working</span></h2>
+    <div class="lede" style="color:rgba(255,255,255,.65)">Since launch, every month has brought more visitors from Google than the last. All numbers below are from Google Search Console.</div>
+    <div class="stat-row">
+      <div class="stat-card">
+        <div class="stat-val">85 → 166</div>
+        <div class="stat-lbl">Monthly Google visitors<br />May → July 2026</div>
+        <div class="stat-note">+95% in 3 months</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val">3.6×</div>
+        <div class="stat-lbl">Search visibility<br />1,105 → 3,939 impressions</div>
+        <div class="stat-note">More people see you</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val">Top 4</div>
+        <div class="stat-lbl">Google ranking for<br />"casa escondida anilao"</div>
+        <div class="stat-note">1 in 5 searchers click</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val">🇸🇬 🇭🇰</div>
+        <div class="stat-lbl">Best-converting markets<br />after the Philippines</div>
+        <div class="stat-note">High-budget divers</div>
+      </div>
+    </div>
+    <div style="margin-top:1.6rem;font-size:.85rem;color:rgba(255,255,255,.55)">August is on pace to match July's record — including the strongest 3-day run the site has ever had (Aug 22–24).</div>
+  </div>
+</section>
+
+<!-- SLIDE 3 · WEBSITE MANAGEMENT -->
+<section class="slide">
+  <div style="margin:auto 0">
+    <div class="eyebrow">Pillar 01</div>
+    <h2>Website <span>Management</span></h2>
+    <div class="lede">Your website is your 24/7 front desk. We keep it fast, current, and easy for guests to book — so you never have to think about it.</div>
+    <div class="grid g3">
+      <div class="card">
+        <div class="card-icon">🛠️</div>
+        <div class="card-title">Always Up &amp; Running</div>
+        <ul>
+          <li>Hosting, domain &amp; uptime</li>
+          <li>Security &amp; technical upkeep</li>
+          <li>Fast loading on mobile</li>
+        </ul>
+      </div>
+      <div class="card gold">
+        <div class="card-icon">📝</div>
+        <div class="card-title">Content Kept Fresh</div>
+        <ul>
+          <li>Room, rate &amp; promo updates</li>
+          <li>New photos &amp; galleries</li>
+          <li>Update requests handled for you</li>
+        </ul>
+      </div>
+      <div class="card green">
+        <div class="card-icon">🔍</div>
+        <div class="card-title">Built to Be Found</div>
+        <ul>
+          <li>Blog articles that attract divers</li>
+          <li>SEO upkeep &amp; Google indexing</li>
+          <li>Booking enquiry flow maintained</li>
+        </ul>
+      </div>
+    </div>
+    <div class="note">💡 <strong>Proof it works:</strong> one blog article alone — the Manila-to-Anilao transfer guide — has been shown 2,400+ times in Google search results, bringing travellers to your site while they plan their trip.</div>
+  </div>
+</section>
+
+<!-- SLIDE 4 · ANALYTICS -->
+<section class="slide">
+  <div style="margin:auto 0">
+    <div class="eyebrow">Pillar 02</div>
+    <h2>Analytics &amp; <span>Monthly Reporting</span></h2>
+    <div class="lede">Every month you receive a clear report — no jargon — showing exactly how many people found you, from where, and what we recommend doing next.</div>
+    <div class="grid g2">
+      <div class="table-card">
+        <table>
+          <thead>
+            <tr><th>Month</th><th class="td-right">Google Visitors</th><th class="td-right">Times Shown</th><th class="td-right">Trend</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>May 2026</td><td class="td-right">85</td><td class="td-right">1,105</td><td class="td-right">—</td></tr>
+            <tr><td>June 2026</td><td class="td-right">108</td><td class="td-right">2,134</td><td class="td-right up">↑ +27%</td></tr>
+            <tr><td>July 2026</td><td class="td-right"><strong>166</strong></td><td class="td-right"><strong>3,939</strong></td><td class="td-right up">↑ +54%</td></tr>
+            <tr><td>August 2026 <span class="pill teal">on pace</span></td><td class="td-right">~166</td><td class="td-right">~3,700</td><td class="td-right up">ties record</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card">
+        <div class="card-title">What's in your report every month</div>
+        <ul>
+          <li>Visitors, visibility &amp; Google rankings</li>
+          <li>Which pages and searches bring guests</li>
+          <li>Which countries your visitors come from</li>
+          <li>Plain-English insights &amp; next steps</li>
+        </ul>
+        <div style="margin-top:1rem;font-size:.8rem;color:var(--text2)">All reports live online, anytime:<br /><a href="https://technextsg.github.io/casa-escondida-analytics/" style="color:var(--teal-d);font-weight:600" target="_blank" rel="noopener">technextsg.github.io/casa-escondida-analytics</a></div>
+      </div>
+    </div>
+    <div class="note">📊 <strong>Why it matters:</strong> the data tells us where to focus. It's how we know Singapore and Hong Kong divers click twice as often as anyone else — which shapes the Google Ads plan on the next slide.</div>
+  </div>
+</section>
+
+<!-- SLIDE 5 · GOOGLE ADS -->
+<section class="slide">
+  <div style="margin:auto 0">
+    <div class="eyebrow">Pillar 03 · Proposed Next Step</div>
+    <h2>Google <span>Ads</span></h2>
+    <div class="lede">Organic growth is strong but gradual. Google Ads puts Casa Escondida at the very top of the page <em>today</em> — for travellers actively searching for an Anilao dive resort.</div>
+    <div class="grid g3">
+      <div class="card">
+        <div class="card-icon">🎯</div>
+        <div class="card-title">Who We Target</div>
+        <div class="card-text">People searching things like <strong>"anilao dive resort"</strong>, <strong>"anilao diving package"</strong>, and <strong>"batangas beach resort"</strong> — booking-ready guests, not browsers.</div>
+      </div>
+      <div class="card gold">
+        <div class="card-icon">🌏</div>
+        <div class="card-title">Where We Show Ads</div>
+        <div class="card-text">Philippines (Metro Manila), <strong>Singapore</strong> and <strong>Hong Kong</strong> — the three markets your analytics already prove convert best.</div>
+      </div>
+      <div class="card green">
+        <div class="card-icon">💰</div>
+        <div class="card-title">Suggested Start</div>
+        <div class="card-text"><strong>US$300–500/month</strong> ad spend (final budget to be agreed together). 3-month trial, then we review results and decide.</div>
+      </div>
+    </div>
+    <div class="grid g2" style="margin-top:1.2rem">
+      <div class="card">
+        <div class="card-title">What you'll see from us</div>
+        <ul>
+          <li>Ads written, launched &amp; managed by TechNext</li>
+          <li>Spend, clicks &amp; cost-per-enquiry in your monthly report</li>
+          <li>Continuous tuning — budget goes to what works</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-title">Why now</div>
+        <ul>
+          <li>Free Google visibility has plateaued at ~120 views/day</li>
+          <li>Ads capture peak dive-season planning searches</li>
+          <li>Every ad click lands on a website that already converts</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 6 · HOW IT WORKS TOGETHER -->
+<section class="slide">
+  <div style="margin:auto 0">
+    <div class="eyebrow">One System</div>
+    <h2>How the three pillars <span>work together</span></h2>
+    <div class="lede">Each service feeds the next — a monthly cycle that compounds.</div>
+    <div class="flow">
+      <div class="flow-step">
+        <div class="flow-num">1</div>
+        <div class="flow-title">Ads &amp; SEO bring guests</div>
+        <div class="flow-text">Google Ads delivers instant visibility; blog content builds free traffic that lasts.</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">
+        <div class="flow-num">2</div>
+        <div class="flow-title">The website converts</div>
+        <div class="flow-text">A fast, up-to-date site turns visitors into booking enquiries.</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">
+        <div class="flow-num">3</div>
+        <div class="flow-title">Analytics measures</div>
+        <div class="flow-text">The monthly report shows what worked — visitors, sources, cost per enquiry.</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">
+        <div class="flow-num">4</div>
+        <div class="flow-title">We improve &amp; repeat</div>
+        <div class="flow-text">Findings drive next month's content, ads and site updates.</div>
+      </div>
+    </div>
+    <div class="table-card" style="margin-top:.6rem">
+      <table>
+        <thead><tr><th>Every Month, You Get</th><th>Delivered</th></tr></thead>
+        <tbody>
+          <tr><td>Website updates &amp; new blog content</td><td>Ongoing, as needed</td></tr>
+          <tr><td>Google Ads management &amp; tuning</td><td>Continuous (once launched)</td></tr>
+          <tr><td>Performance report with insights &amp; recommendations</td><td>End of each month</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 7 · NEXT STEPS -->
+<section class="slide dark">
+  <div style="margin:auto 0">
+    <div class="eyebrow">Next Steps</div>
+    <h2 style="color:#fff">Three decisions to <span style="color:var(--teal)">keep the momentum</span></h2>
+    <div class="grid g3" style="margin-top:2rem">
+      <div class="stat-card" style="text-align:left">
+        <div style="font-size:1.5rem;margin-bottom:.5rem">1️⃣</div>
+        <div style="font-weight:700;color:#fff;margin-bottom:.4rem">Approve the Google Ads trial</div>
+        <div style="font-size:.82rem;color:rgba(255,255,255,.6);line-height:1.6">Agree the starting budget and the 3-month trial window.</div>
+      </div>
+      <div class="stat-card" style="text-align:left">
+        <div style="font-size:1.5rem;margin-bottom:.5rem">2️⃣</div>
+        <div style="font-weight:700;color:#fff;margin-bottom:.4rem">Continue website &amp; reporting</div>
+        <div style="font-size:.82rem;color:rgba(255,255,255,.6);line-height:1.6">The engine behind 4 straight months of growth keeps running as is.</div>
+      </div>
+      <div class="stat-card" style="text-align:left">
+        <div style="font-size:1.5rem;margin-bottom:.5rem">3️⃣</div>
+        <div style="font-weight:700;color:#fff;margin-bottom:.4rem">Review together monthly</div>
+        <div style="font-size:.82rem;color:rgba(255,255,255,.6);line-height:1.6">One short check-in on the report — what worked, what's next.</div>
+      </div>
+    </div>
+    <div class="cover-meta" style="margin-top:3.5rem">
+      <div class="cm"><span class="cm-l">Contact</span><span class="cm-v">Marketing Team - TechNext · hello@technext.asia</span></div>
+      <div class="cm"><span class="cm-l">Live Reports</span><span class="cm-v">technextsg.github.io/casa-escondida-analytics</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="foot-hint">Use ← → arrow keys</div>
+
+<!-- DECK NAV -->
+<div class="deck-nav">
+  <div class="deck-brand"><b>TechNext</b> · Casa Escondida Anilao</div>
+  <div class="dots" id="dots"></div>
+  <div class="deck-btns">
+    <span class="deck-count" id="count"></span>
+    <button class="nav-btn" id="prev">←</button>
+    <button class="nav-btn" id="next">→</button>
+  </div>
+</div>
+
+<script>
+const slides = [...document.querySelectorAll('.slide')];
+const dotsEl = document.getElementById('dots');
+let cur = 0;
+
+slides.forEach((s, i) => {
+  const d = document.createElement('button');
+  d.className = 'dot' + (i === 0 ? ' active' : '');
+  d.setAttribute('aria-label', 'Slide ' + (i + 1));
+  d.addEventListener('click', () => go(i));
+  dotsEl.appendChild(d);
+});
+const dots = [...dotsEl.children];
+
+function go(i) {
+  cur = Math.max(0, Math.min(slides.length - 1, i));
+  slides.forEach((s, j) => s.classList.toggle('active', j === cur));
+  dots.forEach((d, j) => d.classList.toggle('active', j === cur));
+  document.getElementById('count').textContent = (cur + 1) + ' / ' + slides.length;
+}
+document.getElementById('prev').addEventListener('click', () => go(cur - 1));
+document.getElementById('next').addEventListener('click', () => go(cur + 1));
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') go(cur + 1);
+  if (e.key === 'ArrowLeft' || e.key === 'PageUp') go(cur - 1);
+  if (e.key === 'Home') go(0);
+  if (e.key === 'End') go(slides.length - 1);
+});
+go(0);
+</script>
+</body>
+</html>

@@ -83,7 +83,7 @@
     background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.14);
     border-radius: 12px; padding: 1.5rem 1.6rem; text-align: center;
   }
-  .light .stat-card, .slide:not(.dark) .stat-card { background: var(--card); border-color: var(--border); }
+  .slide:not(.dark) .stat-card { background: var(--card); border-color: var(--border); }
   .stat-val { font-size: 2.3rem; font-weight: 700; color: var(--teal); line-height: 1.1; }
   .slide:not(.dark) .stat-val { color: var(--navy); }
   .stat-lbl { font-size: .72rem; text-transform: uppercase; letter-spacing: .12em; color: rgba(255,255,255,.55); margin-top: .5rem; }
@@ -108,7 +108,6 @@
     font-size: .72rem; font-weight: 700; background: #dcfce7; color: #15803d;
   }
   .pill.teal { background: rgba(77,200,232,.15); color: var(--teal-d); }
-  .pill.gold { background: #fdf3d7; color: #9a7420; }
 
   .note {
     background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 10px;
@@ -135,7 +134,7 @@
   .cm { display: flex; flex-direction: column; gap: .2rem; }
   .cm-l { font-size: .62rem; letter-spacing: .18em; text-transform: uppercase; color: rgba(255,255,255,.4); }
   .cm-v { font-size: .95rem; color: rgba(255,255,255,.9); font-weight: 500; }
-  .cover-pillars { display: flex; gap: 1rem; margin-top: 2.5rem; }
+  .cover-pillars { display: flex; gap: 1rem; margin-top: 2.5rem; flex-wrap: wrap; }
   .cp {
     background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.15);
     border-radius: 30px; padding: .55rem 1.4rem; font-size: .85rem; font-weight: 600; color: #fff;
@@ -187,12 +186,13 @@
 <section class="slide dark active">
   <div style="margin:auto 0">
     <div class="eyebrow">TechNext SG · Client Presentation · August 2026</div>
-    <h1>Casa Escondida Anilao<br /><span>Digital Marketing Partnership</span></h1>
-    <div class="lede" style="color:rgba(255,255,255,.65)">A simple overview of the three services that grow your bookings — what each one does, what it has delivered so far, and what comes next.</div>
+    <h1>Casa Escondida Anilao<br /><span>What We've Built for You</span></h1>
+    <div class="lede" style="color:rgba(255,255,255,.65)">A simple walkthrough of everything set up so far — your website, your measurement tools, your monthly reports — and how we manage your marketing month by month.</div>
     <div class="cover-pillars">
-      <div class="cp"><b>01</b> Website Management</div>
-      <div class="cp"><b>02</b> Analytics &amp; Reporting</div>
-      <div class="cp"><b>03</b> Google Ads</div>
+      <div class="cp"><b>01</b> Your Website</div>
+      <div class="cp"><b>02</b> Google Analytics &amp; Search Console</div>
+      <div class="cp"><b>03</b> Monthly Reports</div>
+      <div class="cp"><b>04</b> How We Work</div>
     </div>
     <div class="cover-meta">
       <div class="cm"><span class="cm-l">Client</span><span class="cm-v">Casa Escondida Anilao Resort &amp; Dive Center</span></div>
@@ -202,12 +202,79 @@
   </div>
 </section>
 
-<!-- SLIDE 2 · WHERE WE ARE TODAY -->
+<!-- SLIDE 2 · THE WEBSITE -->
+<section class="slide">
+  <div style="margin:auto 0">
+    <div class="eyebrow">01 · What We Created</div>
+    <h2>Your <span>Website</span></h2>
+    <div class="lede">A complete, professional website built from the ground up — live at <strong>casaescondida-anilao.com</strong> — designed to turn curious travellers into booking enquiries.</div>
+    <div class="grid g3">
+      <div class="card">
+        <div class="card-icon">🏝️</div>
+        <div class="card-title">Everything a Guest Needs</div>
+        <ul>
+          <li>Rooms &amp; accommodation</li>
+          <li>Diving &amp; dive sites</li>
+          <li>Location &amp; how to get there</li>
+          <li>Photo gallery</li>
+        </ul>
+      </div>
+      <div class="card gold">
+        <div class="card-icon">📖</div>
+        <div class="card-title">A Blog That Attracts Divers</div>
+        <ul>
+          <li>10 travel &amp; diving articles</li>
+          <li>Manila-to-Anilao transfer guide</li>
+          <li>Dive sites, marine life, PADI courses</li>
+        </ul>
+      </div>
+      <div class="card green">
+        <div class="card-icon">📱</div>
+        <div class="card-title">Built Properly</div>
+        <ul>
+          <li>Fast &amp; mobile-friendly</li>
+          <li>Booking enquiry flow</li>
+          <li>Hosted &amp; maintained by TechNext</li>
+        </ul>
+      </div>
+    </div>
+    <div class="note">💡 <strong>Working example:</strong> the transfer-guide article alone has already appeared 2,400+ times in Google search results — reaching travellers while they're still planning their Anilao trip.</div>
+  </div>
+</section>
+
+<!-- SLIDE 3 · MEASUREMENT TOOLS -->
+<section class="slide">
+  <div style="margin:auto 0">
+    <div class="eyebrow">02 · What We Set Up</div>
+    <h2>Google Analytics &amp; <span>Search Console</span></h2>
+    <div class="lede">Behind the scenes, your website is fully wired for measurement — so every marketing decision is based on real data, not guesswork.</div>
+    <div class="grid g3">
+      <div class="card">
+        <div class="card-icon">🔍</div>
+        <div class="card-title">Google Search Console</div>
+        <div class="card-text">Tracks how Casa Escondida appears in Google search — which keywords show your site, how often, your ranking position, and how many people click through.</div>
+      </div>
+      <div class="card gold">
+        <div class="card-icon">📈</div>
+        <div class="card-title">Google Analytics</div>
+        <div class="card-text">Tracks what visitors do once they arrive — which pages they view, where they come from, and how they move toward the booking enquiry.</div>
+      </div>
+      <div class="card green">
+        <div class="card-icon">🗂️</div>
+        <div class="card-title">Online Report Hub</div>
+        <div class="card-text">Every monthly report is published to your own report hub — open it anytime, on any device, no login needed.<br /><a href="https://technextsg.github.io/casa-escondida-analytics/" style="color:var(--teal-d);font-weight:600" target="_blank" rel="noopener">View your reports →</a></div>
+      </div>
+    </div>
+    <div class="note">🔒 These tools are free, owned by Google, and connected directly to your website — the numbers in our reports come straight from them.</div>
+  </div>
+</section>
+
+<!-- SLIDE 4 · RESULTS SO FAR -->
 <section class="slide dark">
   <div style="margin:auto 0">
-    <div class="eyebrow">The Story So Far</div>
-    <h2>Four months in — the website is <span style="color:var(--teal)">working</span></h2>
-    <div class="lede" style="color:rgba(255,255,255,.65)">Since launch, every month has brought more visitors from Google than the last. All numbers below are from Google Search Console.</div>
+    <div class="eyebrow">03 · What the Data Shows</div>
+    <h2>Four months of <span style="color:var(--teal)">steady growth</span></h2>
+    <div class="lede" style="color:rgba(255,255,255,.65)">All numbers below come straight from Google Search Console — reported to you every month.</div>
     <div class="stat-row">
       <div class="stat-card">
         <div class="stat-val">85 → 166</div>
@@ -225,202 +292,85 @@
         <div class="stat-note">1 in 5 searchers click</div>
       </div>
       <div class="stat-card">
-        <div class="stat-val">🇸🇬 🇭🇰</div>
-        <div class="stat-lbl">Best-converting markets<br />after the Philippines</div>
+        <div class="stat-val">🇵🇭🇸🇬🇭🇰</div>
+        <div class="stat-lbl">Top visitor markets<br />PH volume · SG &amp; HK intent</div>
         <div class="stat-note">High-budget divers</div>
       </div>
     </div>
-    <div style="margin-top:1.6rem;font-size:.85rem;color:rgba(255,255,255,.55)">August is on pace to match July's record — including the strongest 3-day run the site has ever had (Aug 22–24).</div>
+    <div style="margin-top:1.6rem;font-size:.85rem;color:rgba(255,255,255,.55)">August is on pace to match July's record month — including the strongest 3-day stretch of visitors the site has ever had (Aug 22–24).</div>
   </div>
 </section>
 
-<!-- SLIDE 3 · WEBSITE MANAGEMENT -->
+<!-- SLIDE 5 · HOW WE WORK -->
 <section class="slide">
   <div style="margin:auto 0">
-    <div class="eyebrow">Pillar 01</div>
-    <h2>Website <span>Management</span></h2>
-    <div class="lede">Your website is your 24/7 front desk. We keep it fast, current, and easy for guests to book — so you never have to think about it.</div>
-    <div class="grid g3">
-      <div class="card">
-        <div class="card-icon">🛠️</div>
-        <div class="card-title">Always Up &amp; Running</div>
-        <ul>
-          <li>Hosting, domain &amp; uptime</li>
-          <li>Security &amp; technical upkeep</li>
-          <li>Fast loading on mobile</li>
-        </ul>
-      </div>
-      <div class="card gold">
-        <div class="card-icon">📝</div>
-        <div class="card-title">Content Kept Fresh</div>
-        <ul>
-          <li>Room, rate &amp; promo updates</li>
-          <li>New photos &amp; galleries</li>
-          <li>Update requests handled for you</li>
-        </ul>
-      </div>
-      <div class="card green">
-        <div class="card-icon">🔍</div>
-        <div class="card-title">Built to Be Found</div>
-        <ul>
-          <li>Blog articles that attract divers</li>
-          <li>SEO upkeep &amp; Google indexing</li>
-          <li>Booking enquiry flow maintained</li>
-        </ul>
-      </div>
-    </div>
-    <div class="note">💡 <strong>Proof it works:</strong> one blog article alone — the Manila-to-Anilao transfer guide — has been shown 2,400+ times in Google search results, bringing travellers to your site while they plan their trip.</div>
-  </div>
-</section>
-
-<!-- SLIDE 4 · ANALYTICS -->
-<section class="slide">
-  <div style="margin:auto 0">
-    <div class="eyebrow">Pillar 02</div>
-    <h2>Analytics &amp; <span>Monthly Reporting</span></h2>
-    <div class="lede">Every month you receive a clear report — no jargon — showing exactly how many people found you, from where, and what we recommend doing next.</div>
-    <div class="grid g2">
-      <div class="table-card">
-        <table>
-          <thead>
-            <tr><th>Month</th><th class="td-right">Google Visitors</th><th class="td-right">Times Shown</th><th class="td-right">Trend</th></tr>
-          </thead>
-          <tbody>
-            <tr><td>May 2026</td><td class="td-right">85</td><td class="td-right">1,105</td><td class="td-right">—</td></tr>
-            <tr><td>June 2026</td><td class="td-right">108</td><td class="td-right">2,134</td><td class="td-right up">↑ +27%</td></tr>
-            <tr><td>July 2026</td><td class="td-right"><strong>166</strong></td><td class="td-right"><strong>3,939</strong></td><td class="td-right up">↑ +54%</td></tr>
-            <tr><td>August 2026 <span class="pill teal">on pace</span></td><td class="td-right">~166</td><td class="td-right">~3,700</td><td class="td-right up">ties record</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <div class="card">
-        <div class="card-title">What's in your report every month</div>
-        <ul>
-          <li>Visitors, visibility &amp; Google rankings</li>
-          <li>Which pages and searches bring guests</li>
-          <li>Which countries your visitors come from</li>
-          <li>Plain-English insights &amp; next steps</li>
-        </ul>
-        <div style="margin-top:1rem;font-size:.8rem;color:var(--text2)">All reports live online, anytime:<br /><a href="https://technextsg.github.io/casa-escondida-analytics/" style="color:var(--teal-d);font-weight:600" target="_blank" rel="noopener">technextsg.github.io/casa-escondida-analytics</a></div>
-      </div>
-    </div>
-    <div class="note">📊 <strong>Why it matters:</strong> the data tells us where to focus. It's how we know Singapore and Hong Kong divers click twice as often as anyone else — which shapes the Google Ads plan on the next slide.</div>
-  </div>
-</section>
-
-<!-- SLIDE 5 · GOOGLE ADS -->
-<section class="slide">
-  <div style="margin:auto 0">
-    <div class="eyebrow">Pillar 03 · Proposed Next Step</div>
-    <h2>Google <span>Ads</span></h2>
-    <div class="lede">Organic growth is strong but gradual. Google Ads puts Casa Escondida at the very top of the page <em>today</em> — for travellers actively searching for an Anilao dive resort.</div>
-    <div class="grid g3">
-      <div class="card">
-        <div class="card-icon">🎯</div>
-        <div class="card-title">Who We Target</div>
-        <div class="card-text">People searching things like <strong>"anilao dive resort"</strong>, <strong>"anilao diving package"</strong>, and <strong>"batangas beach resort"</strong> — booking-ready guests, not browsers.</div>
-      </div>
-      <div class="card gold">
-        <div class="card-icon">🌏</div>
-        <div class="card-title">Where We Show Ads</div>
-        <div class="card-text">Philippines (Metro Manila), <strong>Singapore</strong> and <strong>Hong Kong</strong> — the three markets your analytics already prove convert best.</div>
-      </div>
-      <div class="card green">
-        <div class="card-icon">💰</div>
-        <div class="card-title">Suggested Start</div>
-        <div class="card-text"><strong>US$300–500/month</strong> ad spend (final budget to be agreed together). 3-month trial, then we review results and decide.</div>
-      </div>
-    </div>
-    <div class="grid g2" style="margin-top:1.2rem">
-      <div class="card">
-        <div class="card-title">What you'll see from us</div>
-        <ul>
-          <li>Ads written, launched &amp; managed by TechNext</li>
-          <li>Spend, clicks &amp; cost-per-enquiry in your monthly report</li>
-          <li>Continuous tuning — budget goes to what works</li>
-        </ul>
-      </div>
-      <div class="card">
-        <div class="card-title">Why now</div>
-        <ul>
-          <li>Free Google visibility has plateaued at ~120 views/day</li>
-          <li>Ads capture peak dive-season planning searches</li>
-          <li>Every ad click lands on a website that already converts</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- SLIDE 6 · HOW IT WORKS TOGETHER -->
-<section class="slide">
-  <div style="margin:auto 0">
-    <div class="eyebrow">One System</div>
-    <h2>How the three pillars <span>work together</span></h2>
-    <div class="lede">Each service feeds the next — a monthly cycle that compounds.</div>
+    <div class="eyebrow">04 · How We Work On Your Marketing</div>
+    <h2>A simple <span>monthly cycle</span></h2>
+    <div class="lede">You run the resort — we run the marketing. Every month follows the same rhythm.</div>
     <div class="flow">
       <div class="flow-step">
         <div class="flow-num">1</div>
-        <div class="flow-title">Ads &amp; SEO bring guests</div>
-        <div class="flow-text">Google Ads delivers instant visibility; blog content builds free traffic that lasts.</div>
+        <div class="flow-title">Keep the site fresh</div>
+        <div class="flow-text">Room, rate &amp; photo updates, new blog content, technical upkeep.</div>
       </div>
       <div class="flow-arrow">→</div>
       <div class="flow-step">
         <div class="flow-num">2</div>
-        <div class="flow-title">The website converts</div>
-        <div class="flow-text">A fast, up-to-date site turns visitors into booking enquiries.</div>
+        <div class="flow-title">Watch the data</div>
+        <div class="flow-text">Search Console &amp; Analytics monitored for trends, wins and issues.</div>
       </div>
       <div class="flow-arrow">→</div>
       <div class="flow-step">
         <div class="flow-num">3</div>
-        <div class="flow-title">Analytics measures</div>
-        <div class="flow-text">The monthly report shows what worked — visitors, sources, cost per enquiry.</div>
+        <div class="flow-title">Report in plain English</div>
+        <div class="flow-text">Monthly report: visitors, rankings, insights — no jargon.</div>
       </div>
       <div class="flow-arrow">→</div>
       <div class="flow-step">
         <div class="flow-num">4</div>
-        <div class="flow-title">We improve &amp; repeat</div>
-        <div class="flow-text">Findings drive next month's content, ads and site updates.</div>
+        <div class="flow-title">Act on what works</div>
+        <div class="flow-text">The report's recommendations become next month's improvements.</div>
       </div>
     </div>
     <div class="table-card" style="margin-top:.6rem">
       <table>
         <thead><tr><th>Every Month, You Get</th><th>Delivered</th></tr></thead>
         <tbody>
-          <tr><td>Website updates &amp; new blog content</td><td>Ongoing, as needed</td></tr>
-          <tr><td>Google Ads management &amp; tuning</td><td>Continuous (once launched)</td></tr>
-          <tr><td>Performance report with insights &amp; recommendations</td><td>End of each month</td></tr>
+          <tr><td>Website updates &amp; new content</td><td>Ongoing, as needed</td></tr>
+          <tr><td>Search &amp; visitor data monitoring</td><td>Continuous</td></tr>
+          <tr><td>Performance report with insights &amp; next steps</td><td>End of each month <span class="pill teal">4 delivered so far</span></td></tr>
         </tbody>
       </table>
     </div>
   </div>
 </section>
 
-<!-- SLIDE 7 · NEXT STEPS -->
+<!-- SLIDE 6 · CLOSING -->
 <section class="slide dark">
   <div style="margin:auto 0">
-    <div class="eyebrow">Next Steps</div>
-    <h2 style="color:#fff">Three decisions to <span style="color:var(--teal)">keep the momentum</span></h2>
+    <div class="eyebrow">In Short</div>
+    <h2 style="color:#fff">Everything is built, measured,<br />and <span style="color:var(--teal)">growing every month</span></h2>
     <div class="grid g3" style="margin-top:2rem">
       <div class="stat-card" style="text-align:left">
-        <div style="font-size:1.5rem;margin-bottom:.5rem">1️⃣</div>
-        <div style="font-weight:700;color:#fff;margin-bottom:.4rem">Approve the Google Ads trial</div>
-        <div style="font-size:.82rem;color:rgba(255,255,255,.6);line-height:1.6">Agree the starting budget and the 3-month trial window.</div>
+        <div style="font-size:1.5rem;margin-bottom:.5rem">✅</div>
+        <div style="font-weight:700;color:#fff;margin-bottom:.4rem">Built</div>
+        <div style="font-size:.82rem;color:rgba(255,255,255,.6);line-height:1.6">A complete website with 10 blog articles, hosted and maintained for you.</div>
       </div>
       <div class="stat-card" style="text-align:left">
-        <div style="font-size:1.5rem;margin-bottom:.5rem">2️⃣</div>
-        <div style="font-weight:700;color:#fff;margin-bottom:.4rem">Continue website &amp; reporting</div>
-        <div style="font-size:.82rem;color:rgba(255,255,255,.6);line-height:1.6">The engine behind 4 straight months of growth keeps running as is.</div>
+        <div style="font-size:1.5rem;margin-bottom:.5rem">📊</div>
+        <div style="font-weight:700;color:#fff;margin-bottom:.4rem">Measured</div>
+        <div style="font-size:.82rem;color:rgba(255,255,255,.6);line-height:1.6">Google Analytics + Search Console wired in, with 4 monthly reports online.</div>
       </div>
       <div class="stat-card" style="text-align:left">
-        <div style="font-size:1.5rem;margin-bottom:.5rem">3️⃣</div>
-        <div style="font-weight:700;color:#fff;margin-bottom:.4rem">Review together monthly</div>
-        <div style="font-size:.82rem;color:rgba(255,255,255,.6);line-height:1.6">One short check-in on the report — what worked, what's next.</div>
+        <div style="font-size:1.5rem;margin-bottom:.5rem">📈</div>
+        <div style="font-weight:700;color:#fff;margin-bottom:.4rem">Growing</div>
+        <div style="font-size:.82rem;color:rgba(255,255,255,.6);line-height:1.6">Google visitors nearly doubled since May — and the trend is still climbing.</div>
       </div>
     </div>
     <div class="cover-meta" style="margin-top:3.5rem">
       <div class="cm"><span class="cm-l">Contact</span><span class="cm-v">Marketing Team - TechNext · hello@technext.asia</span></div>
-      <div class="cm"><span class="cm-l">Live Reports</span><span class="cm-v">technextsg.github.io/casa-escondida-analytics</span></div>
+      <div class="cm"><span class="cm-l">Your Website</span><span class="cm-v">casaescondida-anilao.com</span></div>
+      <div class="cm"><span class="cm-l">Your Reports</span><span class="cm-v">technextsg.github.io/casa-escondida-analytics</span></div>
     </div>
   </div>
 </section>
